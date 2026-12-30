@@ -1,0 +1,70 @@
+name: Refresh profile and publish terminal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'profile.json'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'docs/**'
+      - 'assets/**'
+      - 'README.md'
+      - '.github/workflows/profile.yml'
+
+concurrency:
+  group: profile-and-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run generator tests
+        run: |
+          python -m unittest discover -s tests -v
+          node tests/test_terminal.cjs
+      - name: Fetch public GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: python scripts/update_profile.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/dashboard.svg docs/dashboard.svg docs/data.json docs/data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh public profile telemetry [skip ci]"
+            git push origin HEAD
+          fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

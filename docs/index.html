@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Aadi Attrey | Interactive security portfolio</title>
+<meta name="description" content="Explore Aadi Attrey's public security portfolio through an interactive terminal.">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="https://github.com/aadi-27"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>aadi<span class="muted">/</span>terminal</span></a>
+  <div class="top-actions"><span class="connection"><span class="status-dot"></span><span id="connection-label">Local session</span></span><a class="outline-link" href="https://github.com/aadi-27">GitHub <span aria-hidden="true">↗</span></a></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow"><span class="mini-dot"></span> SECURITY PORTFOLIO</div>
+      <h1>Aadi Attrey<span class="accent">.</span></h1>
+      <p>Security analyst &amp; researcher. Building tools that help make systems harder to compromise.</p>
+      <div class="hero-meta"><span>Hyderabad, India</span><span class="separator"></span><span>Cybersecurity · 2027</span></div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <svg viewBox="0 0 220 220" width="220" height="220">
+        <defs><radialGradient id="halo"><stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="110" cy="110" r="106" fill="url(#halo)"/>
+        <g fill="none" stroke="currentColor"><circle cx="110" cy="110" r="91" opacity=".18"/><circle cx="110" cy="110" r="72" opacity=".3" stroke-dasharray="3 7"/><circle cx="110" cy="110" r="52" opacity=".22"/><path d="M110 11v198M11 110h198" opacity=".12"/></g>
+        <g class="orbit-rotation"><circle cx="110" cy="19" r="4" fill="currentColor"/><path d="M110 19 A91 91 0 0 1 196 78" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        <path d="M110 67l34 13v31c0 24-14 39-34 49-20-10-34-25-34-49V80z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m94 112 11 11 22-25" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="terminal panel" aria-label="Interactive terminal">
+      <div class="terminal-top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="terminal-title">visitor@aadi-27: ~</span><button type="button" class="clear-btn" id="clear" title="Clear terminal">Clear</button></div>
+      <div id="terminal-scroll" class="terminal-view"><div id="output" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form id="command-form" class="prompt-line" autocomplete="off">
+          <label for="command"><span class="prompt-user">visitor<span class="muted">@</span>aadi-27</span><span class="muted">:</span><span class="accent">~</span><span class="muted">$</span></label>
+          <input id="command" aria-label="Terminal command" placeholder="type help" spellcheck="false" autocapitalize="off" maxlength="240" autocomplete="off">
+        </form>
+      </div>
+      <div class="terminal-footer"><span><kbd>Tab</kbd> complete <kbd>↑</kbd><kbd>↓</kbd> history</span><span>Simulated shell · no system access</span></div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel side-card">
+        <h2>Quick commands</h2>
+        <div class="commands">
+          <button data-command="whoami"><code>whoami</code><span>Profile</span></button>
+          <button data-command="repos"><code>repos</code><span>Repositories</span></button>
+          <button data-command="prs"><code>prs</code><span>Open-source PRs</span></button>
+          <button data-command="stats"><code>stats</code><span>GitHub telemetry</span></button>
+          <button data-command="projects"><code>projects</code><span>Security lab</span></button>
+          <button data-command="challenge"><code>challenge</code><span>Decode the flag</span></button>
+        </div>
+      </section>
+      <section class="panel side-card telemetry">
+        <div class="card-heading"><h2>Public snapshot</h2><span class="sync" id="sync-status">Pending</span></div>
+        <div class="metrics"><div><strong id="metric-repos">—</strong><small>Public repos</small></div><div><strong id="metric-merged">—</strong><small>External PRs merged</small></div><div><strong id="metric-activity">—</strong><small>Contributions / year</small></div><div><strong id="metric-stars">—</strong><small>Stars / originals</small></div></div>
+        <p id="sync-time" class="fine">Awaiting first successful GitHub sync.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="panel graph-card">
+    <div class="card-heading"><h2>Contribution telemetry</h2><a href="https://github.com/aadi-27">View GitHub profile ↗</a></div>
+    <img src="dashboard.svg" alt="GitHub repository, contribution calendar and language dashboard">
+  </section>
+  <footer><span>Built by Aadi Attrey · GitHub Pages</span><span>Understand the attack. Engineer the defence.</span></footer>
+</main>
+</body>
+</html>
