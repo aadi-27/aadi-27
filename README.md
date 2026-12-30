@@ -34,7 +34,29 @@ I'm Aadi Attrey, a **Junior Security Analyst Trainee** at Ramoji Group and a B.T
 <!-- PROFILE:START -->
 <div align="center"><img src="assets/dashboard.svg" width="100%" alt="GitHub telemetry dashboard"/></div>
 
-*Live repository data will appear after the first successful profile workflow.*
+**External pull requests:** 1 open · 4 merged · 0 closed unmerged
+
+#### Recently updated original repositories
+
+| Repository | Language | Stars |
+| :-- | :-- | --: |
+| [SHUNYA](https://github.com/aadi-27/SHUNYA) | — | 0 |
+| [Kinetic](https://github.com/aadi-27/Kinetic) | CSS | 0 |
+| [Proejct-Cisox](https://github.com/aadi-27/Proejct-Cisox) | — | 0 |
+| [PDF-MAHARAJ](https://github.com/aadi-27/PDF-MAHARAJ) | Java | 0 |
+| [bfhl-api](https://github.com/aadi-27/bfhl-api) | Java | 0 |
+
+#### Recent external pull requests
+
+| Pull request | Status |
+| :-- | :-- |
+| [ogdp-protocol/ogdp #2: Add OGDP Wireshark dissector and regression captures](https://github.com/ogdp-protocol/ogdp/pull/2) | OPEN |
+| [krishhn13/Reservia #1: added the orders signup and feedback page](https://github.com/krishhn13/Reservia/pull/1) | MERGED |
+| [krishhn13/Dhanadhyaksh #2: updated dashboard](https://github.com/krishhn13/Dhanadhyaksh/pull/2) | MERGED |
+| [krishhn13/Dhanadhyaksh #1: Added Dashboard- Basic Version](https://github.com/krishhn13/Dhanadhyaksh/pull/1) | MERGED |
+| [AadiAttrey/gitcourse2 #1: Create 28-2-2024\_fork\_file](https://github.com/AadiAttrey/gitcourse2/pull/1) | MERGED |
+
+*Synced 2026-12-30 UTC. Repository stats exclude forks and this profile repo except public repository count. Visit the terminal for details.*
 <!-- PROFILE:END -->
 
 ### `$ help`
