@@ -166,23 +166,63 @@ def github_link(url):
         raise ValueError("Unexpected GitHub URL")
     return urllib.parse.quote(url,safe=":/?#=&%+-._~")
 
+def command_block(command, content, opened=False):
+    """GitHub-supported disclosure: native click-to-expand, not JavaScript."""
+    return "\n".join([
+        "<details open>" if opened else "<details>",
+        f"<summary><code>visitor@{esc(command[0])}:~$ {esc(command[1])}</code></summary>",
+        "", *content, "", "</details>", ""
+    ])
+
 def render_block(data):
-    lines=['<div align="center"><img src="assets/dashboard.svg" width="100%" alt="GitHub telemetry dashboard"/></div>',""]
+    username = data.get("username", "aadi-27")
+    plot = ['<img src="assets/dashboard.svg" width="100%" alt="Live GitHub telemetry dashboard"/>']
+    commands = []
+    def add(cmd, contents, opened=False):
+        commands.append(command_block((username, cmd), contents, opened))
     if not data["ready"]:
-        return "\n".join(lines+["*Live repository data will appear after the first successful profile workflow.*"])
-    stats=data["stats"]
-    lines += [f'**External pull requests:** {stats["external_open"]} open · {stats["external_merged"]} merged · {stats["external_closed"]} closed unmerged',
-              "", "#### Recently updated original repositories", "", "| Repository | Language | Stars |", "| :-- | :-- | --: |"]
-    if data["repos"]:
-        for r in data["repos"][:5]:
-            lines.append(f'| [{md(r["name"])}]({github_link(r["url"])}) | {md(r["language"])} | {r["stars"]} |')
-    else: lines.append("| None yet | — | — |")
-    lines += ["","#### Recent external pull requests","","| Pull request | Status |","| :-- | :-- |"]
-    for p in data["prs"][:5]:
-        lines.append(f'| [{md(p["repo"])} #{p["number"]}: {md(p["title"])}]({github_link(p["url"])}) | {p["status"].upper()} |')
-    if not data["prs"]: lines.append("| No public external pull requests found | — |")
-    lines += ["",f'*Synced {data["updated_at"][:10]} UTC. Repository stats exclude forks and this profile repo except public repository count. Visit the terminal for details.*']
-    return "\n".join(lines)
+        add("stats", plot + ["", "*Live data will appear after the first successful profile workflow.*"], True)
+        for cmd in ("repos", "languages", "prs", "activity"):
+            add(cmd, ["*Awaiting the next GitHub sync.*"])
+        return "\n".join(commands)
+    st = data["stats"]
+    add("stats", plot + ["", "```text",
+        f'Public repositories     {st["repositories"]}',
+        f'Original repositories   {st["original_repositories"]}',
+        f'Stars on originals      {st["stars"]}',
+        f'Forks of originals      {st["forks"]}',
+        f'Contribution count      {st["contributions"]}',
+        f'Commit contributions    {st["commits"]}',
+        f'External PRs merged     {st["external_merged"]}',
+        "```", "", f'*Public snapshot · {data["updated_at"][:10]} UTC. Contribution counts cover the GitHub calendar period.*'], True)
+    repos = data.get("all_repos", data["repos"])
+    repo_lines = [f'**{len(repos)} public owned repositories**', "", "| Repository | Language | Stars |", "| :-- | :-- | --: |"]
+    for r in repos:
+        tag = " (fork)" if r.get("fork") else ""
+        repo_lines.append(f'| [{md(r["name"])}]({github_link(r["url"])}){tag} | {md(r["language"])} | {r["stars"]} |')
+    if not repos: repo_lines.append("| No public repositories | — | — |")
+    add("repos", repo_lines)
+    langs = ["| Language | Source bytes (%) |", "| :-- | --: |"]
+    for l in data["languages"]:
+        langs.append(f'| {md(l["name"])} | {l["percentage"]:.1f}% |')
+    if not data["languages"]: langs.append("| No measured languages | — |")
+    add("languages", langs + ["", "*Original public repositories only; forks and profile repository excluded.*"])
+    for status in ("all", "open", "merged", "closed"):
+        prs = data["prs"] if status=="all" else [p for p in data["prs"] if p["status"]==status]
+        lines = [f'**External pull requests:** {st["external_open"]} open · {st["external_merged"]} merged · {st["external_closed"]} closed unmerged.',
+                 "", "| Pull request | Status |", "| :-- | :-- |"]
+        for p in prs:
+            lines.append(f'| [{md(p["repo"])} #{p["number"]}: {md(p["title"])}]({github_link(p["url"])}) | {p["status"].upper()} |')
+        if not prs: lines.append("| No matching PRs in the recent snapshot | — |")
+        lines += ["", "*Latest 20 updated external PRs; totals use all matching public PRs.*"]
+        add("prs" if status=="all" else "prs "+status, lines)
+    active = [d for w in data["calendar"] for d in w["contributionDays"] if d["contributionCount"] > 0]
+    add("activity", ["```text", f'Calendar:      {data["period"]["start"]} → {data["period"]["end"]}',
+        f'Contributions: {st["contributions"]}', f'Active days:   {len(active)}',
+        f'Peak day:      {max((d["contributionCount"] for d in active), default=0)}',
+        f'Issues opened: {st["issues"]}', f'PRs opened:    {st["pull_requests"]}', f'PR reviews:    {st["reviews"]}',
+        "```", "", "*The heatmap appears in the stats command above.*"])
+    return "\n".join(commands)
 
 def replace_block(readme,block):
     if readme.count(START)!=1 or readme.count(END)!=1 or readme.index(START)>readme.index(END):
@@ -206,11 +246,16 @@ def write(data):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--initialize",action="store_true",help="Create explicit empty placeholder; no API calls")
+    parser.add_argument("--from-snapshot",action="store_true",help="Render from existing docs/data.json without fetching or resetting telemetry")
     args=parser.parse_args()
     config=json.loads((ROOT/"profile.json").read_text())
     username=config["username"]
     if not re.fullmatch(r"[A-Za-z0-9-]{1,39}",username):raise ValueError("Invalid username")
-    if args.initialize:
+    if args.initialize and args.from_snapshot: raise SystemExit("Choose one mode")
+    if args.from_snapshot:
+        data=json.loads((ROOT/"docs/data.json").read_text())["github"]
+        if data.get("username") != username: raise SystemExit("Snapshot username mismatch")
+    elif args.initialize:
         data={"ready":False,"username":username,"stats":{},"calendar":[],"languages":[],"repos":[],"all_repos":[],"prs":[]}
     else:
         token=os.environ.get("GITHUB_TOKEN")

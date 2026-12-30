@@ -1,70 +1,94 @@
 <div align="center">
-
-<a href="https://aadi-27.github.io/aadi-27/"><img src="assets/banner.gif" width="100%" alt="Aadi Attrey — Security Analyst / Researcher · interactive terminal" /></a>
-
-[![Launch interactive terminal](assets/launch.svg)](https://aadi-27.github.io/aadi-27/)
-
-[GitHub](https://github.com/aadi-27) · [LinkedIn](https://linkedin.com/in/aadi-attrey)
-
+  <img src="assets/banner.gif" width="100%" alt="Aadi Attrey — Security Analyst and Researcher" />
 </div>
 
-### `$ whoami`
+<div align="center">
+  <img src="assets/inline-terminal.svg" width="100%" alt="visitor@aadi-27:~$ help — expand a command below to view its output" />
+</div>
 
-I'm Aadi Attrey, a **Junior Security Analyst Trainee** at Ramoji Group and a B.Tech CSE (Cybersecurity) student graduating in 2027. I build defensive tooling, explore offensive security and AI security, and contribute to open source.
+<details open>
+<summary><code>visitor@aadi-27:~$ whoami</code></summary>
 
-- Enterprise identity: SSO with UCS, Keycloak and privacyIDEA.
-- Security operations: supporting managed SOC deployment.
-- Research: detection engineering, vulnerability research and AI / LLM security.
+```text
+  Name         Aadi Attrey
+  Role         Junior Security Analyst Trainee
+  Location     Hyderabad, India
+  Education    B.Tech CSE (Cybersecurity) · 2027
+  Focus        Security Operations, IAM, AI / LLM Security
+```
 
-### `$ ls ~/lab`
+Building defensive tooling, researching offensive security, and contributing to open-source security projects.
 
-| Project | What it does | Stage |
+</details>
+
+<details>
+<summary><code>visitor@aadi-27:~$ experience</code></summary>
+
+**Ramoji Group · Junior Security Analyst Trainee**
+
+- Enterprise single sign-on with UCS, Keycloak and privacyIDEA.
+- Supported managed SOC deployment in coordination with a third-party vendor.
+- Exploring security automation, detection engineering and AI security.
+
+</details>
+
+<details>
+<summary><code>visitor@aadi-27:~$ ls ~/lab</code></summary>
+
+| Project | Description | Stage |
 | :-- | :-- | :-- |
-| Jupiter | Multi-agent red + blue security platform | In development |
+| Jupiter | Multi-agent red and blue team security platform | In development |
 | SOC Phishing Triage | IOC enrichment, risk scoring and response playbooks | In development |
 | CSAP | Continuous security assurance and finding aggregation | Prototype |
 | Sheesh Log | Linux authentication activity analysis | Built |
 
-### `$ cat ~/.toolkit`
+</details>
+
+<details>
+<summary><code>visitor@aadi-27:~$ cat ~/.toolkit</code></summary>
 
 `Linux` · `Python` · `Java` · `Go (learning)` · `Docker` · `Wireshark` · `Burp Suite` · `Nmap` · `Keycloak` · `PostgreSQL` · `Git`
 
-### `$ github --telemetry`
+</details>
 
 <!-- PROFILE:START -->
-<div align="center"><img src="assets/dashboard.svg" width="100%" alt="GitHub telemetry dashboard"/></div>
+<details open>
+<summary><code>visitor@aadi-27:~$ stats</code></summary>
 
-**External pull requests:** 1 open · 4 merged · 0 closed unmerged
+<img src="assets/dashboard.svg" width="100%" alt="Live GitHub telemetry dashboard"/>
 
-#### Recently updated original repositories
+*Statistics refresh when the profile workflow runs.*
 
-| Repository | Language | Stars |
-| :-- | :-- | --: |
-| [SHUNYA](https://github.com/aadi-27/SHUNYA) | — | 0 |
-| [Kinetic](https://github.com/aadi-27/Kinetic) | CSS | 0 |
-| [Proejct-Cisox](https://github.com/aadi-27/Proejct-Cisox) | — | 0 |
-| [PDF-MAHARAJ](https://github.com/aadi-27/PDF-MAHARAJ) | Java | 0 |
-| [bfhl-api](https://github.com/aadi-27/bfhl-api) | Java | 0 |
+</details>
 
-#### Recent external pull requests
-
-| Pull request | Status |
-| :-- | :-- |
-| [ogdp-protocol/ogdp #2: Add OGDP Wireshark dissector and regression captures](https://github.com/ogdp-protocol/ogdp/pull/2) | OPEN |
-| [krishhn13/Reservia #1: added the orders signup and feedback page](https://github.com/krishhn13/Reservia/pull/1) | MERGED |
-| [krishhn13/Dhanadhyaksh #2: updated dashboard](https://github.com/krishhn13/Dhanadhyaksh/pull/2) | MERGED |
-| [krishhn13/Dhanadhyaksh #1: Added Dashboard- Basic Version](https://github.com/krishhn13/Dhanadhyaksh/pull/1) | MERGED |
-| [AadiAttrey/gitcourse2 #1: Create 28-2-2024\_fork\_file](https://github.com/AadiAttrey/gitcourse2/pull/1) | MERGED |
-
-*Synced 2026-12-30 UTC. Repository stats exclude forks and this profile repo except public repository count. Visit the terminal for details.*
 <!-- PROFILE:END -->
 
-### `$ help`
+<details>
+<summary><code>visitor@aadi-27:~$ challenge</code></summary>
 
-Launch the terminal to explore `whoami`, `repos`, `stats`, `languages`, `prs`, `projects`, `activity` and `contact`. Try `challenge` for a tiny security puzzle.
+```text
+  SIGNAL INTERCEPTED
+  T1JCSVQ=
 
-<div align="center">
+  Decode this Base64 signal.
+```
 
-**Understand the attack. Engineer the defence.**
+<details>
+<summary>Reveal flag</summary>
 
-</div>
+`FLAG{ORBIT}`
+
+</details>
+
+</details>
+
+<details>
+<summary><code>visitor@aadi-27:~$ contact</code></summary>
+
+[GitHub](https://github.com/aadi-27) · [LinkedIn](https://linkedin.com/in/aadi-attrey)
+
+</details>
+
+---
+
+<div align="center"><code>Understand the attack. Engineer the defence.</code></div>

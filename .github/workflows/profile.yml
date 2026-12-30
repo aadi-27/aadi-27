@@ -1,4 +1,4 @@
-name: Refresh profile and publish terminal
+name: Refresh inline profile
 
 on:
   workflow_dispatch:
@@ -16,7 +16,7 @@ on:
       - '.github/workflows/profile.yml'
 
 concurrency:
-  group: profile-and-pages
+  group: inline-profile
   cancel-in-progress: false
 
 permissions:
@@ -50,21 +50,3 @@ jobs:
             git commit -m "chore: refresh public profile telemetry [skip ci]"
             git push origin HEAD
           fi
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-  deploy:
-    needs: refresh
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Publish GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

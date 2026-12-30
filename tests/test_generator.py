@@ -47,7 +47,13 @@ class Tests(unittest.TestCase):
         self.assertEqual([l["percentage"] for l in d["languages"]],[75.0,25.0])
         self.assertEqual([r["name"] for r in d["repos"]],["code"])
         ET.fromstring(g.dashboard(d))
-        self.assertIn("upstream/project",g.render_block(d))
+        block=g.render_block(d)
+        self.assertIn("upstream/project",block)
+        self.assertIn("<summary><code>visitor@tester:~$ prs merged</code></summary>",block)
+        self.assertIn("<details open>",block)
+        self.assertEqual(block.count("<details"),block.count("</details>"))
+        self.assertNotIn("github.io",block)
+        self.assertNotIn("<script",block)
         self.assertIn(r"A \| fix \[issue\]",g.render_block(d))
     def test_pending_state(self):
         d={"ready":False,"calendar":[],"languages":[],"stats":{}}
